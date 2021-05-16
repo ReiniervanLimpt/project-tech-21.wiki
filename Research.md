@@ -2,7 +2,7 @@ To create my functionality (login and registering) ive looked up some packages a
 
 ## packages
 
-###express-session
+### express-session
 [package](https://www.npmjs.com/package/express-session)
 Session allows for the users state to be saved server side, this session is assigned to users in the login part of my application.
 I also use the session to store states of the user or example,
@@ -13,7 +13,7 @@ req.session.registered = true
 > This state is used to render conditional data which in this case is the login screen being shown.
 `{{#if registered}} {{else}} hidden {{/if}}">`
 
-###handlebars templating
+### handlebars templating
 [package](https://www.npmjs.com/package/handlebars)
 I am using Handlebars as my templating engine, this is used to display dynamic data as well as render some blocks conditionally or as a partial.
 Partials of my application are:
@@ -46,5 +46,45 @@ activePage: req.session.currentPage,
     <option {{#ifEquals cuisine "italian"}} selected {{/ifEquals}} value="italian">Italian</option>
 </select>
 ```
+
+## Research for client side XMLhttp requests
+
+I wanted to include some functionality which checks the users login credentials on the server before logging the user in, this required me to check the data on the server without the form submitting and refreshing the page.
+
+To do this ive included some client side js which sends a request through http which i then intercept on the server and send a response back manually.
+
+```javascript
+async function login(form) {
+  xhr = new XMLHttpRequest()
+  event.preventDefault()
+
+  ------
+  bodyData object here
+  ------
+
+  try {
+    xhr.open('POST', url)
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded')
+
+    xhr.onload = function() {
+      if (this.status == 200) {
+        if (this.responseText === "logged in") {
+          window.location.replace("/")
+        } else {
+          errorDisplay.innerHTML = this.responseText
+        }
+      } else {
+        console.log(this.responseText)
+      }
+    }
+  } catch (e) {
+    console.log(e)
+  }
+}
+
+xhr.send(bodyData)
+```
+
+
 
 
