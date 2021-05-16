@@ -47,7 +47,9 @@ activePage: req.session.currentPage,
 </select>
 ```
 
-## Research for client side XMLhttp requests
+## Research for client side XMLhttp requests (AJAX)
+
+I found that refreshing/redirecting on each post request from a form does not provide the user experience i want, to do this i need some client side function that waits for a response from my server in case something went wrong, thats where AJAX (Asynchronous JavaScript And XML) comes in. AJAX is a XMLHttpRequest object which can send requests to the server and wait for a response, i a using this technology to show the suer an error which originates from a dataManager module on the server.
 
 I wanted to include some functionality which checks the users login credentials on the server before logging the user in, this required me to check the data on the server without the form submitting and refreshing the page.
 
