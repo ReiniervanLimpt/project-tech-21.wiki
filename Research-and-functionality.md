@@ -22,6 +22,10 @@ Partials of my application are:
 * Footer
 these are loaded into my HTML(HBS) files using `{{> header}}` `{{> loginform}}` `{{> footer}}`
 
+### argon 2
+[package](https://www.npmjs.com/package/argon2)
+I use argon2 to hash passwords so they are stored in a hashed state in the database.
+
 Ive also found out that i can use handlebars helpers to improve the conditional rendering of my data based on which data is present in the object, for example:
 I can pass a ifEquals helper as a parameter in the res.render function which allows me to check for states passed from the server/session.
 
