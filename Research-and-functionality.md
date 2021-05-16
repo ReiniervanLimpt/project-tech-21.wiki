@@ -29,6 +29,19 @@ I can pass a ifEquals helper as a parameter in the res.render function which all
 [package](https://www.npmjs.com/package/argon2)
 I use argon2 to hash passwords so they are stored in a hashed state in the database.
 
+Logging in after hash is the same as submitted password `argon2.verify(user.hash, password).then(verified)`
+
+```javascript
+function verified(match) {
+      if (match) {
+        req.session.user = match
+        res.send("logged in")
+      } else {
+        res.send("wrong password")
+      }
+```
+
+
 ```javascript
 helpers: {
             ifEquals: function(arg1, arg2, options) {
