@@ -119,5 +119,6 @@ In this function the data from the users.json is checked with another function `
 ### registering and loggin in/out
 ![xfunctionality](https://user-images.githubusercontent.com/36195440/118395841-d313ec00-b64c-11eb-9ae9-42a8d3c3fd9e.gif)
 
-
+## design patterns / ux
+I wanted to create a smooth registratoin progress which provides the user with feedback, looking at other appplications i found that getting feedback on what is going wrong (like an incorrect email/password submission) really helps lift the usability of an application.
 
