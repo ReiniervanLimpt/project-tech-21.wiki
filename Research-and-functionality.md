@@ -25,22 +25,6 @@ these are loaded into my HTML(HBS) files using `{{> header}}` `{{> loginform}}` 
 Ive also found out that i can use handlebars helpers to improve the conditional rendering of my data based on which data is present in the object, for example:
 I can pass a ifEquals helper as a parameter in the res.render function which allows me to check for states passed from the server/session.
 
-### argon 2
-[package](https://www.npmjs.com/package/argon2)
-I use argon2 to hash passwords so they are stored in a hashed state in the database.
-
-Logging in after hash is the same as submitted password `argon2.verify(user.hash, password).then(verified)`
-
-```javascript
-function verified(match) {
-      if (match) {
-        req.session.user = match
-        res.send("logged in")
-      } else {
-        res.send("wrong password")
-      }
-```
-
 
 ```javascript
 helpers: {
@@ -62,6 +46,22 @@ activePage: req.session.currentPage,
     <option {{#ifEquals cuisine "chinese"}} selected {{/ifEquals}} value="chinese">Chinese</option>
     <option {{#ifEquals cuisine "italian"}} selected {{/ifEquals}} value="italian">Italian</option>
 </select>
+```
+
+### argon 2
+[package](https://www.npmjs.com/package/argon2)
+I use argon2 to hash passwords so they are stored in a hashed state in the database.
+
+Logging in after hash is the same as submitted password `argon2.verify(user.hash, password).then(verified)`
+
+```javascript
+function verified(match) {
+      if (match) {
+        req.session.user = match
+        res.send("logged in")
+      } else {
+        res.send("wrong password")
+      }
 ```
 
 ## Research for client side XMLhttp requests (AJAX)
