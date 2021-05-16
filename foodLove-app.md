@@ -32,5 +32,3 @@ With these job and user stories i created a site map to clarify how many pages i
 In these wireframes i have tried to display how my user and job stories translate into the page design and layout of the dating app.
 
 ![wireframes_Tekengebied 1](https://user-images.githubusercontent.com/36195440/58383420-d2549c00-7fd6-11e9-8e96-ea75c76586ba.png)
-
-![huisstijl-01](https://user-images.githubusercontent.com/36195440/58384843-e785f680-7fe7-11e9-991f-9004e1465218.png)
