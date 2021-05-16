@@ -86,6 +86,7 @@ xhr.send(bodyData)
 ```
 
 This function is asynchronous because it has to wait for the request to be handled by the server, on the server i intercept this request with `.post('/login', dataManager.logIn)` which calls the module (dataManages.js) i wrote to check if the users submitted email is present in the "users" collection which is a static json file which i have yet te replace with my mongoDB cluster.
+If the server responds with a responseText "logged in" the user is redirected to the home page but with a session assigned (see the function below).
 
 ### dataManager.login
 ```javascript
