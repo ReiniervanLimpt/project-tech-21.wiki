@@ -1,1 +1,50 @@
-To create my functionality (login and registering) ive looked up some packages and terms that help me create this part of the application
+To create my functionality (login and registering) ive looked up some packages and terms that help me create this part of the application.
+
+## packages
+
+###express-session
+[package](https://www.npmjs.com/package/express-session)
+Session allows for the users state to be saved server side, this session is assigned to users in the login part of my application.
+I also use the session to store states of the user or example,
+The user enters a registered state when being redirected to the home page through the registration process 
+```javascript
+req.session.registered = true
+``` 
+> This state is used to render conditional data which in this case is the login screen being shown.
+`{{#if registered}} {{else}} hidden {{/if}}">`
+
+###handlebars templating
+[package](https://www.npmjs.com/package/handlebars)
+I am using Handlebars as my templating engine, this is used to display dynamic data as well as render some blocks conditionally or as a partial.
+Partials of my application are:
+* Header
+* Login Form
+* Footer
+these are loaded into my HTML(HBS) files using `{{> header}}` `{{> loginform}}` `{{> footer}}`
+
+Ive also found out that i can use handlebars helpers to improve the conditional rendering of my data based on which data is present in the object, for example:
+I can pass a ifEquals helper as a parameter in the res.render function which allows me to check for states passed from the server/session.
+
+```javascript
+helpers: {
+            ifEquals: function(arg1, arg2, options) {
+              return (arg1 == arg2) ? options.fn(this) : options.inverse(this)
+            }
+          },
+activePage: req.session.currentPage,
+
+```
+
+I can use this helper to pass a state such as `session.currentpage` to add a highlight to the page navigation:
+`<a {{#ifEquals currentpage "mymatches"}} class=active {{/ifEquals}} href="/matches">`
+This adds a class (active) to the navigation item if whats stored in currentpage equals to "mymatches"
+i can also use it to render a select dropdown to set the select value upon rendering like:
+
+```javascript
+<select>
+    <option {{#ifEquals cuisine "chinese"}} selected {{/ifEquals}} value="chinese">Chinese</option>
+    <option {{#ifEquals cuisine "italian"}} selected {{/ifEquals}} value="italian">Italian</option>
+</select>
+```
+
+
