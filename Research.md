@@ -85,6 +85,36 @@ async function login(form) {
 xhr.send(bodyData)
 ```
 
+This function is asynchronous because it has to wait for the request to be handled by the server, on the server i intercept this request with `.post('/login', dataManager.logIn)` which calls the module (dataManages.js) i wrote to check if the users submitted email is present in the "users" collection which is a static json file which i have yet te replace with my mongoDB cluster.
+
+### dataManager.login
+```javascript
+fs.readFile(jsonFile, (err, content) => {
+      if (err) return console.log(err)
+      const contentJSON = JSON.parse(content)
+      dataManager.checkIfExists(req, res, contentJSON).then(function(result) {
+        const user = contentJSON.users.find(x => x.email === email)
+        if (result) {
+          if (user.password === password) {
+            req.session.user = user
+            res.send("logged in")
+          } else {
+            res.send("wrong password")
+          }
+        } else {
+          res.send("user doesnt exist")
+        }
+      })
+    })
+```
+In this function the data from the users.json is checked with another function `dataManager.checkIfExists` which checks if the email is present in the json file, (i also use this function i the registration progress to check if an email address is already in use) and then compares the submitted password with the password present in the database to login the user.
+
+### The login screen:
+![xlogin](https://user-images.githubusercontent.com/36195440/118395688-f9855780-b64b-11eb-9048-23f51aa82b00.gif)
+
+### Registering:
+![xregister](https://user-images.githubusercontent.com/36195440/118395706-1d489d80-b64c-11eb-9703-237d8112ece2.gif)
+
 
 
 
