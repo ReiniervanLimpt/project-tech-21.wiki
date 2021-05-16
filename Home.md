@@ -30,9 +30,4 @@ As a "online dater", i want my information to be secure, so that only i can adju
 
 With these job and user stories i created a site map to clarify how many pages i would need to meet the specified demands.
 
-![sitemap](https://user-images.githubusercontent.com/36195440/58382533-b3044180-7fcb-11e9-9789-ca41ff618c9c.png)
-
-## Wireframes
-In these wireframes i have tried to display how my user and job stories translate into the page design and layout of the dating app.
-
-![wireframes_Tekengebied 1](https://user-images.githubusercontent.com/36195440/58383420-d2549c00-7fd6-11e9-8e96-ea75c76586ba.png)
+![xsitemap](https://user-images.githubusercontent.com/36195440/118410187-79ccac80-b68e-11eb-93c8-6fc80aa075c3.png)
