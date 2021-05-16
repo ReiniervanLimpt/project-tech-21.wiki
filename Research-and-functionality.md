@@ -116,6 +116,8 @@ In this function the data from the users.json is checked with another function `
 ### Registering:
 ![xregister](https://user-images.githubusercontent.com/36195440/118395706-1d489d80-b64c-11eb-9703-237d8112ece2.gif)
 
+### registering and loggin in/out
+![xfunctionality](https://user-images.githubusercontent.com/36195440/118395841-d313ec00-b64c-11eb-9ae9-42a8d3c3fd9e.gif)
 
 
 
