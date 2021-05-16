@@ -1,0 +1,1 @@
+To create my functionality (login and registering) ive looked up some packages and terms that help me create this part of the application
