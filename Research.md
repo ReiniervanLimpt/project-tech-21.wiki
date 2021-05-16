@@ -35,10 +35,10 @@ activePage: req.session.currentPage,
 
 ```
 
-I can use this helper to pass a state such as `session.currentpage` to add a highlight to the page navigation:
-`<a {{#ifEquals currentpage "mymatches"}} class=active {{/ifEquals}} href="/matches">`
-This adds a class (active) to the navigation item if whats stored in currentpage equals to "mymatches"
-i can also use it to render a select dropdown to set the select value upon rendering like:
+> I can use this helper to pass a state such as `session.currentpage` to add a highlight to the page navigation:
+> `<a {{#ifEquals currentpage "mymatches"}} class=active {{/ifEquals}} href="/matches">`
+> This adds a class (active) to the navigation item if whats stored in currentpage equals to "mymatches"
+> i can also use it to render a select dropdown to set the select value upon rendering like:
 
 ```javascript
 <select>
