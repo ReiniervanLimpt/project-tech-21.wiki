@@ -160,20 +160,7 @@ In this function the data from the users.json is checked with another function `
 ## updating data through AJAX
 ![xupdate](https://user-images.githubusercontent.com/36195440/119790975-affefd00-bed4-11eb-8e01-871a9c3c0d4a.gif)
 Ive used AJAX on every field of the account form to update its key, i find and update the data based on the email that is stored within the seesion thats assigned when a user logged in.
-### server side
-```javascript
-updateAccount: async function(req, res) {
-    const filter = {
-      email: req.session.userData.email
-    }
-    const updateData = await User.findOneAndUpdate(filter, req.body, {
-      new: true
-    }).exec((error, data) => {
-      req.session.userData = data
-      res.send("data has been updated")
-    })
-  },
-```
+
 ### client side
 ```javascript
 async function updateAccount(element, toUpdate, value) {
@@ -208,6 +195,22 @@ async function updateAccount(element, toUpdate, value) {
         updateDisplay.innerHTML = "something went wrong with your update..."
       }
     }
+
+
+### server side
+```javascript
+updateAccount: async function(req, res) {
+    const filter = {
+      email: req.session.userData.email
+    }
+    const updateData = await User.findOneAndUpdate(filter, req.body, {
+      new: true
+    }).exec((error, data) => {
+      req.session.userData = data
+      res.send("data has been updated")
+    })
+  },
+```
 
     xhr.send(bodyData)
   } catch (e) {
