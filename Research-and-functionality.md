@@ -148,14 +148,73 @@ const correspondingData = await User.findOne({
 
 In this function the data from the users.json is checked with another function `dataManager.checkIfExists` which checks if the email is present in the json file, (i also use this function i the registration progress to check if an email address is already in use) and then compares the submitted password with the password present in the database to login the user.
 
-### The login screen:
+## The login screen:
 ![xlogin](https://user-images.githubusercontent.com/36195440/118395688-f9855780-b64b-11eb-9048-23f51aa82b00.gif)
 
-### Registering:
+## Registering:
 ![xregister](https://user-images.githubusercontent.com/36195440/118395706-1d489d80-b64c-11eb-9703-237d8112ece2.gif)
 
-### registering and loggin in/out
+## registering and loggin in/out
 ![xfunctionality](https://user-images.githubusercontent.com/36195440/118395841-d313ec00-b64c-11eb-9ae9-42a8d3c3fd9e.gif)
+
+## updating data through AJAX
+![xupdate](https://user-images.githubusercontent.com/36195440/119790975-affefd00-bed4-11eb-8e01-871a9c3c0d4a.gif)
+Ive used AJAX on every field of the account form to update its key, i find and update the data based on the email that is stored within the seesion thats assigned when a user logged in.
+### server side
+```javascript
+updateAccount: async function(req, res) {
+    const filter = {
+      email: req.session.userData.email
+    }
+    const updateData = await User.findOneAndUpdate(filter, req.body, {
+      new: true
+    }).exec((error, data) => {
+      req.session.userData = data
+      res.send("data has been updated")
+    })
+  },
+```
+### client side
+```javascript
+async function updateAccount(element, toUpdate, value) {
+  xhr = new XMLHttpRequest()
+
+  const url = `/updateAccount`
+
+  let data = {
+    [toUpdate]: value
+  }
+
+  let bodyData = []
+
+  for (property in data) {
+    const encodedKey = encodeURIComponent(property)
+    const encodedValue = encodeURIComponent(data[property])
+    bodyData.push(encodedKey + "=" + encodedValue)
+  }
+
+  bodyData = bodyData.join("&")
+
+  try {
+    xhr.open('POST', url)
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded')
+    updateDisplay.innerHTML = ""
+    element.classList.remove('updated')
+
+    xhr.onload = function() {
+      if (this.responseText === "data has been updated") {
+        element.classList.add('updated')
+      } else {
+        updateDisplay.innerHTML = "something went wrong with your update..."
+      }
+    }
+
+    xhr.send(bodyData)
+  } catch (e) {
+    console.log(e)
+  }
+}
+```
 
 ## design patterns / ux
 I wanted to create a smooth registratoin progress which provides the user with feedback, looking at other appplications i found that getting feedback on what is going wrong (like an incorrect email/password submission) really helps lift the usability of an application.
