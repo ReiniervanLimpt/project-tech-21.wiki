@@ -127,6 +127,25 @@ fs.readFile(jsonFile, (err, content) => {
       })
     })
 ```
+
+### refactored login with database connection
+```javascript
+const correspondingData = await User.findOne({
+      email: email
+    }).exec((error, data) => {
+      if (error) {
+        console.log(error)
+      } else if (data) {
+        argon2.verify(data.password, password).then(verified, data).then(function(result) {
+          req.session.userData = data
+          res.send(result)
+        })
+      } else {
+        res.send("user doesnt exist")
+      }
+    })
+```
+
 In this function the data from the users.json is checked with another function `dataManager.checkIfExists` which checks if the email is present in the json file, (i also use this function i the registration progress to check if an email address is already in use) and then compares the submitted password with the password present in the database to login the user.
 
 ### The login screen:
