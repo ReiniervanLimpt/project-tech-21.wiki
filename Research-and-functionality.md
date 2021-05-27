@@ -195,6 +195,12 @@ async function updateAccount(element, toUpdate, value) {
         updateDisplay.innerHTML = "something went wrong with your update..."
       }
     }
+    xhr.send(bodyData)
+  } catch (e) {
+    console.log(e)
+  }
+}
+```
 
 
 ### server side
@@ -210,13 +216,6 @@ updateAccount: async function(req, res) {
       res.send("data has been updated")
     })
   },
-```
-
-    xhr.send(bodyData)
-  } catch (e) {
-    console.log(e)
-  }
-}
 ```
 
 ## design patterns / ux
