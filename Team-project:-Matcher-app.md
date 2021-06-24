@@ -135,19 +135,19 @@ The code ive written for automatically changing and updating vaues of the latitu
 #### mapclick
 ```javasript
 const onMapClick = (e) => {
-      if (marker) {
-        mymap.removeLayer(marker);
-        marker = L.marker(e.latlng, {icon: redIcon}).addTo(mymap).on("click", onMarkerClick);
-        if (document.getElementById("form")) { 
-          updateValues(marker)
-        }
-      } else {
-        marker = L.marker(e.latlng, {icon: redIcon}).addTo(mymap).on("click", onMarkerClick);
-        if (document.getElementById("form")) { 
-          updateValues(marker)
-        }
-      }
-    };
+  if (marker) {
+    mymap.removeLayer(marker);
+    marker = L.marker(e.latlng, {icon: redIcon}).addTo(mymap).on("click", onMarkerClick);
+    if (document.getElementById("form")) { 
+      updateValues(marker)
+    }
+  } else {
+    marker = L.marker(e.latlng, {icon: redIcon}).addTo(mymap).on("click", onMarkerClick);
+    if (document.getElementById("form")) { 
+      updateValues(marker)
+    }
+  }
+};
 ```
 
 
