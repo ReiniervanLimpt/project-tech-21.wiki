@@ -58,6 +58,9 @@ userController.doLogin = (req, res, next) => {
 ```
 > new code
 
+
+***
+
 ## Registration page
 
 ![xregister](https://user-images.githubusercontent.com/36195440/123314065-6da7fa80-d52a-11eb-96bc-8360c6ec9ec7.gif)
@@ -118,12 +121,54 @@ err => {
 
 As you can see the only change ive had to make was res.send the error object sent by mongoose, the error data is very precise because of the [User model](https://github.com/deannabosschert/Matcher/blob/main/models/user.js) we defined because of these strict rules the error object can tell you exactly what went wrong, this data is sent to the user.
 
+
+***
+
 ## Edit profile
 
 ![xmatcherupdate](https://user-images.githubusercontent.com/36195440/123309206-e99f4400-d524-11eb-87dc-dbc8518a04d5.gif)
 > The edit profile page now updates data upon leaving input fields or clicking on the map.
 
+Once again ive had to rewrite some of the code daniel wrote in the handlebars helpers file (we know this is just client side js and wanted to place these functions in another script file but we forget ;^)), you can check out the [pull request here](https://github.com/deannabosschert/Matcher/pull/43)
+The code ive written for automatically changing and updating vaues of the latitude and longitude inputs of the map location selector is kind of split between two files (because of the unadressed refactoring issue ive mentioned).
+
+#### mapclick
+```javasript
+const onMapClick = (e) => {
+      if (marker) {
+        mymap.removeLayer(marker);
+        marker = L.marker(e.latlng, {icon: redIcon}).addTo(mymap).on("click", onMarkerClick);
+        if (document.getElementById("form")) { 
+          updateValues(marker)
+        }
+      } else {
+        marker = L.marker(e.latlng, {icon: redIcon}).addTo(mymap).on("click", onMarkerClick);
+        if (document.getElementById("form")) { 
+          updateValues(marker)
+        }
+      }
+    };
+```
+
+
+#### update values
+```javascript
+const updateValues = (marker) => {
+  let lat = document.getElementById("lat");
+  let lng = document.getElementById("lng");
+  let form = document.getElementById("form");
+  lat.setAttribute("value", marker._latlng.lat);
+  lng.setAttribute("value", marker._latlng.lng);
+  updateProfile(form);
+}
+```
+
+***
+
+
 ### the sendData function
+
+refactoring happened in [this commit] (https://github.com/deannabosschert/Matcher/pull/43/commits/17f0ed9444abc6a7bbdb8b1eee2ea67057cd01bd)
 ```javascript
     let bodyData = []
 
