@@ -5,13 +5,11 @@ Ive worked with [Deanna Bosschert](https://github.com/deannabosschert/) and [Dan
 ### implementing ajax
 
 Ive added ajax to improve on the accessibility of our app, i did this on the registration,login and edit profile page
+
+## Login page
 ![xmatcherlogin](https://user-images.githubusercontent.com/36195440/123309204-e906ad80-d524-11eb-81ac-7b5a39a47259.gif)
 > On the login page ive added some error handling so users no longer get redirected to a error page with a single line of text on what went wrong.
 
-![xmatcherupdate](https://user-images.githubusercontent.com/36195440/123309206-e99f4400-d524-11eb-87dc-dbc8518a04d5.gif)
-> The edit profile page now updates data upon leaving input fields or clicking on the map.
-
-### Login page
 Heres a snippet of the login page ive changed, ive added a [new client side js file](https://github.com/deannabosschert/Matcher/blob/main/src/js/ajaxRequests.js) that serves as an additional layer between the server and client side HTTP requests, it intercepts the usual form behaviour and sends a request from the input values.
 
 ```javascript
@@ -60,11 +58,14 @@ userController.doLogin = (req, res, next) => {
 ```
 > new code
 
-### Registration page
+## Registration page
+![xmatcherupdate](https://user-images.githubusercontent.com/36195440/123309206-e99f4400-d524-11eb-87dc-dbc8518a04d5.gif)
+> The edit profile page now updates data upon leaving input fields or clicking on the map.
+
 Ive had to use a bit of the leaflet map code Daniel wrote in as a handlebars helper to extract the location of the marker a user had placed as you can see in [this big commit](https://github.com/deannabosschert/Matcher/pull/45/commits/2ba7e1d4c254fa370ee3d4766be4b2fc913c6e50)
 
 
-#### client side js
+### client side js
 ```javascript
 const registerUser = (form) => {
 
