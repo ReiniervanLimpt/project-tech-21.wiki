@@ -61,8 +61,60 @@ userController.doLogin = (req, res, next) => {
 > new code
 
 ### Registration page
-Ive had to rewrite a bit of the leaflet map code Daniel wrote in as a handlebars helper to extract the location of the marker a user had placed as you can see in my [final pull request](https://github.com/deannabosschert/Matcher/pull/45/commits/2ba7e1d4c254fa370ee3d4766be4b2fc913c6e50)
+Ive had to use a bit of the leaflet map code Daniel wrote in as a handlebars helper to extract the location of the marker a user had placed as you can see in [this big commit](https://github.com/deannabosschert/Matcher/pull/45/commits/2ba7e1d4c254fa370ee3d4766be4b2fc913c6e50)
 
+
+#### client side js
+```javascript
+const registerUser = (form) => {
+
+  event.preventDefault()
+
+  const url = `/register`
+
+  let latitude
+  let longitude
+
+  if (marker) {
+    latitude = marker._latlng.lat;
+    longitude = marker._latlng.lng;
+  }
+
+  let data = {
+    username: form.elements.username.value,
+    password: form.elements.password.value,
+    email: form.elements.email.value,
+    name: form.elements.name.value,
+    gender: form.elements.gender.value,
+    age: form.elements.age.value,
+    looking: form.elements.looking.value,
+    lat: latitude,
+    lng: longitude
+  }
+
+  sendData(url, data);
+}
+```
+
+#### server side changes
+```javascript
+err => {
+        if (err) {
+          console.log(err)
+          return res.render("register", { err: err })
+        }
+```
+> old code
+
+As you can see the only change ive had to make was res.send the error object sent by mongoose, the error data is very precise because of the [User model](https://github.com/deannabosschert/Matcher/blob/main/models/user.js) we defined because of these strict rules the error object can tell you exactly what went wrong, this data is sent to the user.
+
+```javascript
+err => {
+        if (err) {
+          res.send(err.message)
+        }
+```
+> new code
 
 ### the sendData function
 ```javascript
