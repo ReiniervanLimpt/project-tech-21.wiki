@@ -1,8 +1,14 @@
 ## Implementing ajax functionality and working together on github
-
 Ive worked with [Deanna Bosschert](https://github.com/deannabosschert/) and [Daniel van de Velde](https://github.com/DanielvandeVelde) on the [Matcher App](https://github.com/deannabosschert/Matcher). i will describe how weve worked together on git and the points ive made improvements or additions on in the development of the final product.
 
-### implementing ajax
+## implementing ajax
+
+### Pull requests
+1. [Refactor/controllers](https://github.com/deannabosschert/Matcher/pull/35) **ISSUE:** [Split large modules into smaller ones](https://github.com/deannabosschert/Matcher/issues/33)
+2. [Feat/predev scripts](https://github.com/deannabosschert/Matcher/pull/37) **ISSUE:** [need scripts to build (or watch) css ](https://github.com/deannabosschert/Matcher/issues/38)
+3. [Accessibility/ajax](https://github.com/deannabosschert/Matcher/pull/43)
+4. [Added ajax functionality in registering](https://github.com/deannabosschert/Matcher/pull/45)
+
 
 Ive added ajax to improve on the accessibility of our app, i did this on the registration,login and edit profile page
 
