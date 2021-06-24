@@ -59,8 +59,9 @@ userController.doLogin = (req, res, next) => {
 > new code
 
 ## Registration page
-![xmatcherupdate](https://user-images.githubusercontent.com/36195440/123309206-e99f4400-d524-11eb-87dc-dbc8518a04d5.gif)
-> The edit profile page now updates data upon leaving input fields or clicking on the map.
+
+![xregister](https://user-images.githubusercontent.com/36195440/123314065-6da7fa80-d52a-11eb-96bc-8360c6ec9ec7.gif)
+> When submitting your registration you now get information based on what went wrong
 
 Ive had to use a bit of the leaflet map code Daniel wrote in as a handlebars helper to extract the location of the marker a user had placed as you can see in [this big commit](https://github.com/deannabosschert/Matcher/pull/45/commits/2ba7e1d4c254fa370ee3d4766be4b2fc913c6e50)
 
@@ -107,8 +108,6 @@ err => {
 ```
 > old code
 
-As you can see the only change ive had to make was res.send the error object sent by mongoose, the error data is very precise because of the [User model](https://github.com/deannabosschert/Matcher/blob/main/models/user.js) we defined because of these strict rules the error object can tell you exactly what went wrong, this data is sent to the user.
-
 ```javascript
 err => {
         if (err) {
@@ -116,6 +115,13 @@ err => {
         }
 ```
 > new code
+
+As you can see the only change ive had to make was res.send the error object sent by mongoose, the error data is very precise because of the [User model](https://github.com/deannabosschert/Matcher/blob/main/models/user.js) we defined because of these strict rules the error object can tell you exactly what went wrong, this data is sent to the user.
+
+## Edit profile
+
+![xmatcherupdate](https://user-images.githubusercontent.com/36195440/123309206-e99f4400-d524-11eb-87dc-dbc8518a04d5.gif)
+> The edit profile page now updates data upon leaving input fields or clicking on the map.
 
 ### the sendData function
 ```javascript
